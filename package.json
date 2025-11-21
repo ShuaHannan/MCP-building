@@ -1,0 +1,27 @@
+{
+  "name": "unraid-mcp-servers",
+  "version": "1.0.0",
+  "description": "Collection of MCP servers for Unraid server management",
+  "private": true,
+  "workspaces": [
+    "servers/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "clean": "rm -rf servers/*/dist"
+  },
+  "keywords": [
+    "mcp",
+    "unraid",
+    "docker",
+    "ssh",
+    "filesystem"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}

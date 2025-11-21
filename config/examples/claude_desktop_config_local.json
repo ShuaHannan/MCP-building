@@ -1,0 +1,52 @@
+{
+  "//": "Configuration for running MCP servers locally on Unraid itself",
+  "mcpServers": {
+    "unraid-ssh": {
+      "command": "node",
+      "args": [
+        "/mnt/user/appdata/mcp-servers/ssh/dist/index.js"
+      ],
+      "env": {
+        "SSH_HOST": "localhost",
+        "SSH_PORT": "22",
+        "SSH_USER": "root",
+        "SSH_KEY_PATH": "/root/.ssh/id_rsa",
+        "SSH_TIMEOUT": "30000"
+      }
+    },
+    "unraid-docker": {
+      "command": "node",
+      "args": [
+        "/mnt/user/appdata/mcp-servers/docker/dist/index.js"
+      ],
+      "env": {
+        "DOCKER_SOCKET": "/var/run/docker.sock"
+      }
+    },
+    "unraid-filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/mnt/user/appdata",
+        "/mnt/user/domains",
+        "/boot/config",
+        "/mnt/user/system"
+      ]
+    },
+    "unraid-git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git",
+        "/mnt/user/appdata"
+      ],
+      "env": {
+        "GIT_AUTHOR_NAME": "Unraid AI",
+        "GIT_AUTHOR_EMAIL": "ai@unraid.local",
+        "GIT_COMMITTER_NAME": "Unraid AI",
+        "GIT_COMMITTER_EMAIL": "ai@unraid.local"
+      }
+    }
+  }
+}
